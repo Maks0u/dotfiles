@@ -1,5 +1,6 @@
 alias aws='snap run aws-cli.aws'
 alias commit='git commit --message'
+alias gemini='agy'
 alias grep='grep --color=auto --ignore-case'
 alias nn='sudo netstat -antupe'
 alias uu='sudo ufw status numbered'
