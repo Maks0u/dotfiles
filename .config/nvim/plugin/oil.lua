@@ -18,6 +18,7 @@ oil.setup({
     keymaps = {
         ['?'] = { 'actions.show_help', desc = 'Help' },
         ['q'] = { 'actions.close', desc = 'Close' },
+        ['<Esc>'] = { 'actions.close', desc = 'Close' },
         ['<CR>'] = { 'actions.select', desc = 'Open file(s)' },
         ['<C-e>'] = { 'actions.select', opts = { vertical = true }, desc = 'Open in vretical split' },
         ['<C-n>'] = { 'actions.select', opts = { horizontal = true }, desc = 'Open in horizontal split' },
