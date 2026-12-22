@@ -1,0 +1,45 @@
+enable_telemetry = false
+theme = "auto"
+active_model = "Gemma 4 12B:Q4"
+default_agent = "ask"
+skill_paths = [
+    "~/.agents/skills",
+]
+
+[[models]]
+alias = "mistral-medium-3.5"
+thinking = "off"
+
+[[models]]
+name = "ggml-org/gemma-4-12B-it-GGUF:Q4_0"
+provider = "llama.cpp"
+alias = "Gemma 4 12B:Q4"
+thinking = "high"
+max_context_length = 262144
+
+[[models]]
+name = "ggml-org/gpt-oss-20b-GGUF:MXFP4"
+provider = "llama.cpp"
+alias = "GPT OSS"
+thinking = "high"
+max_context_length = 131072
+
+[[models]]
+name = "ggml-org/LFM2.5-24B-A2B-GGUF:Q4_K_M"
+provider = "llama.cpp"
+alias = "LFM 2.5"
+thinking = "high"
+max_context_length = 131072
+
+[[models]]
+name = "ggml-org/LFM3-Omni-2B-GGUF:Q8_0"
+provider = "llama.cpp"
+alias = "LFM 3 Omni"
+thinking = "high"
+max_context_length = 128000
+
+[[providers]]
+name = "llama.cpp"
+api_base = "http://localhost:9931/v1"
+api_style = "openai"
+backend = "generic"

@@ -14,6 +14,6 @@ FILENAME="${VERSION}.tar.gz"
 trap "rm ${FILENAME}" EXIT
 curl --location --progress-bar -O "https://github.com/mattpocock/skills/archive/refs/tags/${FILENAME}"
 
-mkdir -p "mattpocock-engineering/skills" "mattpocock-productivity/skills"
-tar -xzf "${FILENAME}" -C "mattpocock-engineering/skills" "skills-${VERSION#v}/skills/engineering" --strip-components=3
-tar -xzf "${FILENAME}" -C "mattpocock-productivity/skills" "skills-${VERSION#v}/skills/productivity" --strip-components=3
+rm -dr "skills"
+mkdir -p "skills"
+tar -xzf "${FILENAME}" -C "skills" "skills-${VERSION#v}/skills/engineering" "skills-${VERSION#v}/skills/productivity" --strip-components=3
