@@ -4,7 +4,12 @@ vim.pack.add({
 
 local biome_or_prettier = { 'biome-check', 'prettier', stop_after_first = true }
 
-require('conform').setup({
+local conform = require('conform')
+
+conform.setup({
+    default_format_opts = {
+        lsp_format = 'fallback',
+    },
     formatters_by_ft = {
         bash = { 'shfmt' },
         javascript = biome_or_prettier,
@@ -18,6 +23,6 @@ require('conform').setup({
     },
 })
 
-vim.keymap.set('n', '<Leader>f', function()
-    require('conform').format({ async = true, lsp_fallback = true })
+vim.keymap.set({ 'n', 'v' }, '<Leader>f', function()
+    conform.format({ async = false, timeout = 1000 })
 end, { desc = '[F]ormat' })
