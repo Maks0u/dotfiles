@@ -1,19 +1,154 @@
 {
   "$schema": "https://opencode.ai/config.json",
+
+  // Privacy/security best practices.
+  "share": "disabled",
+  "update": "notify",
+
   "policies": [
+    // Privilege escalation
     { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:su *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:doas *", "effect": "deny" },
+
+    // Destructive file-system operations
     { "action": "tool.use", "resource": "shell:rm *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rmdir *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:unlink *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:shred *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:mv *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:dd *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:mkfs*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:chmod *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:chown *", "effect": "deny" },
+
+    // Destructive or remote-mutating git operations
     { "action": "tool.use", "resource": "shell:git clean *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git reset *", "effect": "deny" }
+    { "action": "tool.use", "resource": "shell:git reset *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -D *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git checkout -f *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git checkout -- *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git switch -f *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git switch --discard-changes *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git restore *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git stash drop *", "effect": "deny" },
+
+    // Risky options of otherwise read-only commands
+    // find: deletion, command execution
+    { "action": "tool.use", "resource": "shell:find * -delete*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:find * -exec *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:find * -execdir *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:find * -ok *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:find * -okdir *", "effect": "deny" },
+
+    // sort: external compress program
+    { "action": "tool.use", "resource": "shell:sort *--compress-program*", "effect": "deny" },
+
+    // sed: in-place editing
+    { "action": "tool.use", "resource": "shell:sed -i*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:sed * -i*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:sed *--in-place*", "effect": "deny" },
+
+    // git branch: deletion, move, copy, force, tracking, upstream/description updates
+    { "action": "tool.use", "resource": "shell:git branch -d*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -d*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -D*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -D*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--delete*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -m*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -m*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -M*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -M*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--move*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -c*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -c*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -C*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -C*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--copy*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--force*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -u*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -u*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--set-upstream-to*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--unset-upstream*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--edit-description*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch -t*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch * -t*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--track*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git branch *--create-reflog*", "effect": "deny" },
+
+    // Sensitive credential and system files
+    { "action": "tool.use", "resource": "read:*.ssh*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.ssh*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.ssh*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.gnupg*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.gnupg*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.gnupg*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.aws*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.aws*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.aws*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.git-credentials*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.git-credentials*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.git-credentials*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.netrc*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.netrc*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.netrc*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:/etc/shadow", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:/etc/shadow", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:/etc/sudoers", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:/etc/sudoers", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:/etc/sudoers.d/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:/etc/sudoers.d/*", "effect": "deny" },
+
+    // Prevent editing environment secret files, while still allowing .env.example
+    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env.example", "effect": "allow" },
   ],
+
   "permissions": [
+    // Default to asking for external paths, shell access, and web requests.
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "websearch", "resource": "*", "effect": "ask" },
+
+    // Read-only shell utilities
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "pwd *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "sed -n *", "effect": "allow" },
+    { "action": "shell", "resource": "du *", "effect": "allow" },
+    { "action": "shell", "resource": "df *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "stat *", "effect": "allow" },
+    { "action": "shell", "resource": "true", "effect": "allow" },
+
+    // Read-only git commands
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git blame *", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-list *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --list *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --show-current", "effect": "allow" },
+    { "action": "shell", "resource": "git branch -a *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch -r *", "effect": "allow" },
+    { "action": "shell", "resource": "git remote -v", "effect": "allow" },
+    { "action": "shell", "resource": "git stash list *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
-    { "action": "shell", "resource": "git status *", "effect": "allow" }
+    { "action": "shell", "resource": "git show *", "effect": "allow" }
   ],
+
   "providers": {
     "local": {
       "package": "@opencode/ai/providers/openai-compatible",
