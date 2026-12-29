@@ -12,7 +12,7 @@
     { "action": "tool.use", "resource": "shell:doas *", "effect": "deny" },
 
     // Destructive file-system operations
-    { "action": "tool.use", "resource": "shell:rm *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm *--no-preserve-root*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:rmdir *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:unlink *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:shred *", "effect": "deny" },
